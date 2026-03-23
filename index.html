@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CrimeSense AI Dashboard</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<header>
+    <h1>🚔 CrimeSense AI Dashboard</h1>
+    <p>Smart Crime Hotspot Detection & Patrol Allocation</p>
+</header>
+
+<main>
+
+    <!-- MAP -->
+    <section id="visualization-area">
+        <h2>🗺️ Hotspot Visualization</h2>
+        <div id="map"></div>
+    </section>
+
+    <!-- CONTROLS -->
+    <section id="controls">
+
+        <!-- ENGINE -->
+        <div class="algorithm-engine">
+            <h3>⚙️ Algorithm Engine</h3>
+            <p>Status: <span id="system-status">Ready</span></p>
+
+            <button id="optimize-btn">
+                🚀 Run Patrol Optimization
+            </button>
+
+            <!-- Loader -->
+            <div id="loader" style="display:none; margin-top:10px;">
+                ⏳ Processing AI Model...
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="data-display">
+            <h3>📊 Risk Analysis</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Severity</th>
+                        <th>Patrol</th>
+                        <th>Risk</th>
+                    </tr>
+                </thead>
+
+                <tbody id="allocation-body"></tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Team Void | AI Crime System</p>
+</footer>
+
+<!-- Leaflet -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- JS -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
